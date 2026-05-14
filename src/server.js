@@ -1,5 +1,6 @@
 import express from "express";
 import { users } from "./fakeData/fakeUsers.js";
+import { router as apiRoutes } from "./routes/v1/index.js";
 const app = express();
 import cors from "cors";
 //midlewareฟังชั่นที่รับและมีอะไรออกไป
@@ -39,44 +40,45 @@ app.get("/", (req, res) => {
     </body>
   </html>`);
 });
+app.use("/api", apiRoutes);
 
-app.get("/users", (req, res) => {
-  ////ขาส่งออกไปจากเราไปหา user ก็ต้องแปลงjsเป็นjsonเพื่อส่งออกนอกเครื่อง
-  res.json(users);
-});
+// app.get("/users", (req, res) => {
+//   ////ขาส่งออกไปจากเราไปหา user ก็ต้องแปลงjsเป็นjsonเพื่อส่งออกนอกเครื่อง
+//   res.json(users);
+// });
 
-app.post("/users", (req, res) => {
-  const { username, email } = req.body || {};
-  if (!username || !email) {
-    res.status(400).json({ message: "Please provide username and email" });
-    return;
-  }
-  const nexId = String(
-    (users.reduce((maxId, user) => Math.max(Number(user.id), maxId), 0) || 0) +
-      1,
-  );
-  const newUser = { id: nexId, username, email };
-  users.push(newUser);
-  res.status(201).json(newUser);
-});
+// app.post("/users", (req, res) => {
+//   const { username, email } = req.body || {};
+//   if (!username || !email) {
+//     res.status(400).json({ message: "Please provide username and email" });
+//     return;
+//   }
+//   const nexId = String(
+//     (users.reduce((maxId, user) => Math.max(Number(user.id), maxId), 0) || 0) +
+//       1,
+//   );
+//   const newUser = { id: nexId, username, email };
+//   users.push(newUser);
+//   res.status(201).json(newUser);
+// });
 
-app.put("/users/:id", (req, res) => {
-  const user = users.find((u) => u.id === req.params.id);
-  if (!user) {
-    res.status(404).json({ error: "User not found" });
-    return;
-  }
-  const { username, email, password } = req.body || {};
-  if (!username || !email || !password) {
-    return res
-      .status(400)
-      .json({ error: "username, email and password are required" });
-  }
-  user.username = username;
-  user.email = email;
-  user.password = password;
-  res.status(200).json(user);
-});
+// app.put("/users/:id", (req, res) => {
+//   const user = users.find((u) => u.id === req.params.id);
+//   if (!user) {
+//     res.status(404).json({ error: "User not found" });
+//     return;
+//   }
+//   const { username, email, password } = req.body || {};
+//   if (!username || !email || !password) {
+//     return res
+//       .status(400)
+//       .json({ error: "username, email and password are required" });
+//   }
+//   user.username = username;
+//   user.email = email;
+//   user.password = password;
+//   res.status(200).json(user);
+// });
 const PORT = 3002;
 
 app.listen(PORT, () => {
