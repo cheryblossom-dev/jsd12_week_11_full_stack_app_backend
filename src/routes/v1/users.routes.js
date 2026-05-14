@@ -1,29 +1,33 @@
 import { Router } from "express";
 import { users } from "../../fakeData/fakeUsers.js";
 
-const router = Router();
+export const router = Router();
 
-app.get("/", (req, res) => {
-  ////ขาส่งออกไปจากเราไปหา user ก็ต้องแปลงjsเป็นjsonเพื่อส่งออกนอกเครื่อง
+router.get("/", (req, res) => {
   res.json(users);
 });
 
-app.put("/users/:id", (req, res) => {
-  const user = users.find((u) => u.id === req.params.id);
-  if (!user) {
-    res.status(404).json({ error: "User not found" });
-    return;
+router.post("/", (req, res) => {
+  const { username, email } = req.body || {};
+
+  if (!username || !email) {
+    return res.status(400).json({ error: "username and email are required" });
   }
-  const { username, email, password } = req.body || {};
-  if (!username || !email || !password) {
-    return res
-      .status(400)
-      .json({ error: "username, email and password are required" });
-  }
-  user.username = username;
-  user.email = email;
-  user.password = password;
-  res.status(200).json(user);
+
+  // Simple incremental string id based on current mock data
+  const nextId = String(
+    (users.reduce((max, u) => Math.max(max, Number(u.id)), 0) || 0) + 1,
+  );
+
+  const newUser = { id: nextId, username: username, email: email };
+
+  users.push(newUser);
+
+  return res.status(201).json(newUser);
 });
 
-//router.delete();
+router.put("/:id", (req, res) => {
+  // ...
+});
+
+// router.delete();
