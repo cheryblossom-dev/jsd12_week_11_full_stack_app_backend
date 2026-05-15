@@ -9,4 +9,4 @@
 9    },
 10   { timestamps: true },
 11 );
-12  
+12  export const User = mongoose.model("User", userSchema);
