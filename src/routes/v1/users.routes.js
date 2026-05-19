@@ -36,7 +36,45 @@ router.post("/", (req, res) => {
 });
 
 router.put("/:id", (req, res) => {
-  // ...
+  const id = req.params.id;
+
+  const user = users.find((user) => user.id === id);
+
+  if (!user) {
+    return res.status(404).json({
+      error: "User not found",
+    });
+  }
+
+  const { username, email, password } = req.body || {};
+
+  if (!username || !email || !password) {
+    return res.status(400).json({
+      error: "username, email and password are required",
+    });
+  }
+
+  user.username = username;
+  user.email = email;
+  user.password = password;
+
+  return res.status(200).json(user);
 });
 
-// router.delete();
+router.delete("/:id", (req, res) => {
+  const id = req.params.id;
+
+  const userIndex = users.findIndex((user) => user.id === id);
+
+  if (userIndex === -1) {
+    return res.status(404).json({
+      error: "User not found",
+    });
+  }
+
+  users.splice(userIndex, 1);
+
+  return res.status(200).json({
+    message: `User ${id} deleted successfully`,
+  });
+});

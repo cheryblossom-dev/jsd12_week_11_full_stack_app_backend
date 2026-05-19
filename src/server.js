@@ -1,6 +1,8 @@
 import express from "express";
 import { users } from "./fakeData/fakeUsers.js";
 import { router as apiRoutes } from "./routes/index.js";
+import { connectDB } from "./config/mongodb.js";
+import { connectSupabase } from "./config/suphabase.js";
 const app = express();
 import cors from "cors";
 //midlewareฟังชั่นที่รับและมีอะไรออกไป
@@ -80,6 +82,11 @@ app.use("/api", apiRoutes);
 //   res.status(200).json(user);
 // });
 const PORT = 3002;
+//ถ้าไม่ได้ connect กับ DB จะไม่สามารถเชื่อมต่อได้
+// await connectDB();
+
+await connectSupabase();
+await connectDB();
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}🌏`);

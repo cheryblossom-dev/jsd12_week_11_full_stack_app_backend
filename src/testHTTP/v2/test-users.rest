@@ -1,0 +1,23 @@
+### Get all users
+GET http://localhost:3002/api/v2/users
+
+### Create a new user
+POST http://localhost:3002/api/v2/users
+Content-Type: application/json
+
+{
+    "username": "Charlie",
+    "role": "admin",
+    "email": "chraalie99@example.com",
+    "password": "password123"
+}
+
+### Update a user
+PUT http://localhost:3002/api/v2/users/6a06cee7322fa1ac000b7e28
+Content-Type: application/json
+
+{
+    "username": "kai",
+    "email": "kai@example.com",
+    "password": "pass123"
+}

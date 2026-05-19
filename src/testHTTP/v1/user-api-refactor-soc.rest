@@ -11,14 +11,14 @@
         "password":"pass123"
     }
 ### Update a user
-    PUT  http://localhost:3002/api/v1/users/1
+    PUT  http://localhost:3002/api/v1/users/56
     Content-Type: application/json
 
     {
-        "username":"Neeti",
+        "username":"Neti",
         "email":"neeti@example.com",
         "password":"pass123"
     }
 
 ###
-    DELETE http://localhost:3002/api/v1/users/1
+    DELETE http://localhost:3002/api/v1/users/56
