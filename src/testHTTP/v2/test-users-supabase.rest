@@ -14,9 +14,9 @@ POST http://localhost:3002/api/v2/users/pg
 Content-Type: application/json
 
 {
-    "username": "Charlie",
+    "username": "Charlie2",
     "role": "admin",
-    "email": "charlie2@example.com",
+    "email": "charlie234@example.com",
     "password": "password123"
 }
 
@@ -28,6 +28,35 @@ Content-Type: application/json
     "username": "Charlie Updated22",
     "role": "user"
 }
+### Login user
+POST http://localhost:3002/api/v2/users/login
+Content-Type: application/json
+
+{
+  "email": "charlie234@example.com",
+  "password": "password123"
+}
 
 ### Delete a user (Supabase) — replace the UUID with a real id from POST response
-DELETE http://localhost:3002/api/v2/users/pg/dd5dda63-793b-40af-9cea-a5d58aad2434
+DELETE http://localhost:3002/api/v2/users/pg/89f64b9b-ba72-416a-9c99-46fcb0bff025
+
+### Create user MongoDB
+POST http://localhost:3002/api/v2/users
+Content-Type: application/json
+
+{
+  "username": "Charlie2",
+  "email": "charlie234@example.com",
+  "password": "password123"
+}
+
+###
+
+### Login user
+POST http://localhost:3002/api/v2/users/login
+Content-Type: application/json
+
+{
+  "email": "charlie234@example.com",
+  "password": "password123"
+}

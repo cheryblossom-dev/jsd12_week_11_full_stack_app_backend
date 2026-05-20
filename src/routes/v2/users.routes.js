@@ -6,6 +6,8 @@ import {
   createUser,
   updateUser,
   deleteUser,
+  login,
+  createUserHash,
 } from "../../modules/users/users.v2controller.js";
 
 export const router = Router();
@@ -14,11 +16,12 @@ export const router = Router();
 
 router.get("/", getUsers);
 
-router.post("/", createUser);
+router.post("/", createUserHash);
 
 router.put("/:id", updateUser);
 
 router.delete("/:id", deleteUser);
+router.post("/login", login);
 
 // Supabase / PostgreSQL routes (/api/v2/users/pg)
 // Password is excluded from SELECT.

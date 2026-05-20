@@ -1,11 +1,73 @@
 import { User } from "./user.model.js";
+import bcrypt from "bcrypt";
 
 const userResponse = (doc) => {
   const user = doc.toObject();
   delete user.password;
   return user;
 };
+export const createUserHash = async (req, res, next) => {
+  const { username, email, password, role } = req.body || {};
 
+  if (!email || !password) {
+    console.log("username, email, and password are required");
+  }
+
+  try {
+    const user = await User.findOne({ email: email });
+    if (user) {
+      return res
+        .status(400)
+        .json({ message: "User already exists", success: false });
+    }
+    const newUser = new User({
+      username,
+      email,
+      password,
+      role,
+    });
+    const doc = await newUser.save();
+    // const doc = await User.create({
+    //   username,
+    //   email,
+    //   password,
+    //   role,
+    // });
+    return res.status(201).json({ success: true, data: userResponse(doc) });
+  } catch (err) {
+    // return res.status(400).json({ success: false, error: err });
+    next(err);
+  }
+};
+export const login = async (req, res, next) => {
+  const { email, password } = req.body;
+
+  try {
+    const user = await User.findOne({ email }).select("+password");
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "Email or password incorrect",
+      });
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
+      return res.status(401).json({
+        success: false,
+        message: "Email or password incorrect",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Login success",
+    });
+  } catch (err) {
+    next(err);
+  }
+};
 export const getUsers = async (req, res, next) => {
   try {
     const users = await User.find();

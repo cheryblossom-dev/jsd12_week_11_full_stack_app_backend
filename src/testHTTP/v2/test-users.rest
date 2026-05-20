@@ -8,8 +8,8 @@ Content-Type: application/json
 {
     "username": "Charlie",
     "role": "admin",
-    "email": "chraalie99@example.com",
-    "password": "password123"
+    "email": "chraalie9922@example.com",
+    "password": "password123444"
 }
 
 ### Update a user
@@ -19,5 +19,5 @@ Content-Type: application/json
 {
     "username": "kai",
     "email": "kai@example.com",
-    "password": "pass123"
+    "password": "pass1234"
 }
